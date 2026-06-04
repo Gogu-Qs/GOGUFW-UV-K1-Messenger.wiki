@@ -1,236 +1,238 @@
-GOGUFW Messenger Wiki
+# GOGUFW for Quansheng UV-K1
 
-Introduction
+## Overview
 
-GOGUFW Messenger is a text messaging system integrated into the Quansheng UV-K1 firmware.
-It allows nearby radios running compatible GOGUFW builds to exchange short digital text messages over RF using the BK4829 FSK modem.
+GOGUFW is a custom firmware for the Quansheng UV-K1 based on the F4HWN Fusion firmware.
 
-Current firmware family:
+The project focuses on practical radio-to-radio communication features while preserving the stability and usability of the original F4HWN platform.
 
-* GOGUFW 0.3.x
-* Based on F4HWN Fusion
-* Device target: UV-K1 / BK4829
+Current stable release: **v0.5.18**
 
-⸻
+---
 
-Features
+# Main Features
 
-* RF text messaging
-* Inbox / Sent / Drafts
-* ACK + automatic retry
-* Message notification icon + beep
-* Persistent drafts
-* T9 keypad text input
-* Hidden debug/settings menu
-* Optional hop support (experimental)
-* Compatible GOGUFW-to-GOGUFW messaging
+## Messenger
 
-⸻
+Messenger is the flagship feature of GOGUFW.
 
-Entering Messenger
+It allows text messaging directly between UV-K1 radios using the built-in FSK modem.
 
-From the main radio screen:
+### Features
 
-* Press:
+- Inbox
+- Sent Messages
+- Drafts
+- Message Notifications
+- ACK Confirmation
+- Automatic Retry
+- Delivery Status Indicators
+- Persistent Storage
+- Duplicate Message Protection
 
-F + MENU
+### Delivery Status
 
-This opens the Messenger application.
+| Symbol | Meaning |
+|----------|----------|
+| ? | Waiting for ACK |
+| + | ACK received |
+| x | Delivery failed |
 
-⸻
-
-Messenger Screens
-
-Inbox
-
-Received messages.
-
-Functions:
-
-* Read messages
-* Scroll message list
-* Open message details
-* Reply
-* Delete
-
-Unread messages show an envelope notification icon.
-
-⸻
-
-Sent
-
-Previously transmitted messages.
-
-Status symbols:
-
-* ? = waiting for ACK
-* + = ACK received
-* x = failed after retry
-
-⸻
-
-Drafts
-
-Saved draft messages.
-
-Drafts persist after power off.
-
-⸻
-
-Compose
-
-Create a new message.
-
-Current versions use broadcast messaging by default.
-
-⸻
-
-T9 Text Input
-
-GOGUFW uses classic multi-tap T9 input.
-
-Modes:
-
-Modes changes with * button.
-
-* B = UPPERCASE letters
-* b = lowercase letters
-* 2 = numeric mode
-
-Examples:
-
-Key 2:
-
-* B mode: A → B → C → A…
-* b mode: a → b → c → a…
-* 2 mode: 2
-
-Behavior:
-
-* Long press inserts the number directly
-* Character auto-commit timeout ≈ 800 ms
-* After timeout, pressing the same key starts a new character
-
-Example:
-
-To type:
-
-CA
+### Access
 
 Press:
 
-222 → wait → 2
+F + MENU
 
-⸻
+to enter Messenger.
 
-RF Messaging Behavior
+---
 
-ACK System
+# Range Check
 
-When a message is received:
+Range Check allows GGFW radios to discover each other and estimate communication quality.
 
-* Receiver sends ACK automatically
-* Sender updates Sent status to +
+### Features
 
-If ACK is not received:
+- Ping/Pong Discovery
+- Signal Strength Display
+- Battery Voltage Reporting
+- Multiple Radio Support
+- Messenger RF Layer Integration
 
-* One automatic retry is performed
+### Access
 
-If ACK is not received after second retry:
+Press:
 
-* Sender updates Sent status to x
-⸻
+F + 7
 
-Duplicate Protection
+### Result Screen
 
-Duplicate retries are filtered using:
+The result screen displays:
 
-* FROM
-* MSGID
+- Callsign / Device ID
+- RSSI
+- Voltage
+- Signal Bars
 
-This prevents:
+---
 
-* duplicate inbox entries
-* duplicate unread notifications
-* duplicate beeps
+# CALLTX (Call Tone)
 
-⸻
+CALLTX provides PMR-style call tones.
 
-Hidden Messenger Menu
+### Features
 
-Open hidden menu from Messenger settings/debug area.
+- Multiple Call Tones
+- Tone Preview
+- Persistent Selection
+- Fast Access Shortcut
 
-Current options:
+### Access
 
-MSGDBG
+Press:
 
-Enable/disable debug display.
+F + 9
 
-Values:
+### Configuration
 
-* OFF
-* ON
+Menu:
 
-⸻
+CllTon
 
-MSGHOP
+Select the desired tone and use Preview before saving.
 
-Hop relay count.
+---
 
-Values:
+# FM Radio Channel Naming
 
-* OFF
-* 1
-* 2
-* 3
-* 4
-* 5
+One of the unique GGFW features.
 
-⸻
+Users can assign custom names to FM broadcast memory channels directly from the radio.
 
-SysInfo QR Codes
+### Features
 
-SysInfo contains QR shortcuts.
+- Custom Station Names
+- Persistent Storage
+- On-Radio Editing
+- CHIRP Compatibility
+- Memory Channel Management
 
-CODE
+### Examples
 
-Opens:
+| Frequency | Name |
+|------------|---------|
+| 87.5 | LOCAL |
+| 91.2 | ROCK |
+| 96.8 | NEWS |
+| 102.4 | CITY |
 
-https://github.com/Gogu-Qs/GOGUFW-UV-K1-Messenger
+### Editing
 
-⸻
+FM Radio → MENU → CH-NAME
 
-TELEGRAM
+Enter the desired station name using the built-in text editor.
 
-Opens:
+---
 
-https://t.me/quansheng_V3_K1/20183
+# CHIRP Support
 
-⸻
+GGFW includes an experimental CHIRP driver.
 
-Recommended Usage
+Current support:
 
-For best messaging reliability:
+- GGFW Memory Layout
+- FM Channel Names
+- Safe Read/Write Operations
 
-* Use same firmware generation on both radios
-* Use same bandwidth/channel settings
-* Keep radios in range
-* Avoid active scanning during messaging
-* Wait for ACK confirmation before assuming delivery
+Additional GGFW-specific features may be added in future releases.
 
-⸻
+---
 
-Known Limitations
+# Backlight Controls
 
-* Messaging is not encrypted
-* Long range depends on RF conditions
-* Hop support is experimental (not added now)
-* Current versions are optimized for GOGUFW-to-GOGUFW communication
+GGFW uses the following backlight shortcut system:
 
-⸻
+### F + 8
 
-Credits
+Cycle through:
 
-* F4HWN Fusion base firmware
-* GOGUFW Messenger integration
-* UV-K1 / BK4829 reverse engineering community
+1. Backlight Always ON
+2. Backlight Always OFF
+3. Normal BackLt Strategy
+
+### F + 9
+
+Reserved for CALLTX.
+
+---
+
+# Building GOGUFW
+
+Supported build methods:
+
+### Docker
+
+```bash
+./compile-with-docker.sh Fusion
+```
+
+### VS Code
+
+The repository includes VS Code build tasks.
+
+Requirements:
+
+- Docker
+- VS Code
+- C/C++ Extension
+
+### GitHub Actions
+
+Automatic builds are supported through GitHub Actions.
+
+---
+
+# Project Goals
+
+The project focuses on:
+
+- Reliable radio messaging
+- Practical field communication
+- Daily usability
+- Stability
+- Future compatibility with F4HWN releases
+
+---
+
+# Credits
+
+GOGUFW is based on:
+
+- F4HWN Fusion
+- Quansheng UV-K1 platform
+- Community testing and feedback
+
+Special thanks to all users who tested Messenger, Range Check, CALLTX, FM Naming and other GGFW features throughout development.
+
+---
+
+# Changelog Summary
+
+## v0.5.18
+
+- Messenger improvements
+- ACK/Retry enhancements
+- Range Check stability updates
+- Updated Pong timing logic
+- FM Naming support
+- CALLTX improvements
+- CHIRP support updates
+- F+8 three-state backlight system
+- SysInfo cleanup
+
+## v0.3.12
+
+Previous public release.
+
+This release represents the largest update since v0.3.12.
