@@ -6,9 +6,9 @@ GOGUFW is a custom firmware for the Quansheng UV-K1 / UV-K5 V3 based on the F4HW
 
 The project focuses on practical radio-to-radio communication features while preserving the stability and usability of the original F4HWN platform.
 
-Current stable release: **[GOGUFW 2.0.0](https://github.com/Gogu-Qs/GOGUFW-UV-K1-Messenger/releases/tag/v2.0.0)**.
+Current stable release: **[GOGUFW 2.0.2](https://github.com/Gogu-Qs/GOGUFW-UV-K1-Messenger/releases/tag/v2.0.2)**.
 
-Download `f4hwn.gogufw.v2.0.0.bin` and the matching `Gogufw_2.0.0_chirp_module.py` from that release. This firmware is for **UV-K1 / UV-K5 V3**, not UV-K5 V1/V2. GOGUFW Lite is a separate firmware for UV-K5 V1.
+Download `f4hwn.gogufw.v2.0.2.bin` and the matching `Gogufw_2.0.2_chirp_module.py` from that release. This firmware is for **UV-K1 / UV-K5 V3**, not UV-K5 V1/V2. GOGUFW Lite is a separate firmware for UV-K5 V1.
 
 ## Quick shortcuts
 
@@ -172,15 +172,28 @@ Enter the desired station name using the built-in text editor.
 
 # CHIRP Support
 
-GOGUFW 2.0.0 includes a matching custom CHIRP module: `Gogufw_2.0.0_chirp_module.py`. Load it using **File → Load Module**, then select the GOGUFW model under **Quansheng**.
+GOGUFW 2.0.2 includes a matching custom CHIRP module: `Gogufw_2.0.2_chirp_module.py`. Load it using **File → Load Module**, then select the GOGUFW model under **Quansheng**.
 
 Current support:
 
 - GGFW Memory Layout
 - FM Channel Names
+- Per-channel **No FSK TX** and **No Roger** columns
+- Bulk channel-policy editing through **Properties/Edit → Extra**
 - Safe Read/Write Operations
 
 Use the module supplied with your firmware release, including for custom side-key actions.
+
+See [[CHIRP Channel Controls]] for detailed setup instructions, bulk editing, the exact effect of both channel policies and the meaning of their main-screen symbols.
+
+## Memory-channel symbols in 2.0.2
+
+| Symbol | Meaning |
+| --- | --- |
+| Radio-wave/RSS-style icon | This stored channel permits Messenger/Range Check FSK transmission. Its absence means `No FSK TX` is enabled. |
+| Musical-note icon | Roger/MDC is globally enabled and this stored channel permits it. Its absence means Roger is globally off or `No Roger` is enabled. |
+
+The upper and lower memory-channel rows show their own state independently. These symbols are not shown in VFO mode because `No FSK TX` and `No Roger` are stored-channel properties.
 
 ---
 
@@ -261,7 +274,16 @@ Special thanks to all users who tested Messenger, Range Check, CALLTX, FM Naming
 
 # Changelog Summary
 
-## v2.0.0 — current stable release
+## v2.0.2 — current stable release
+
+- Adds per-memory-channel `No FSK TX` and `No Roger` controls, with normal CHIRP columns and bulk editing under **Properties/Edit → Extra**.
+- Adds radio-wave and musical-note main-screen symbols showing when FSK TX and Roger/MDC are available on each memory channel.
+- Blocks wake, message, retry, PING, ACK and PONG transmission on `No FSK TX` channels while preserving voice TX and FSK reception.
+- Prevents CALLTX from appending a Roger/MDC tail and completes every call melody without clipping its final note.
+- Makes FM station-name digit entry react as soon as the long-press threshold is reached.
+- Improves Memory Spectrum spacing between the manual threshold readout and long channel names.
+
+## v2.0.0
 
 - Official F4HWN 6.0.0-compatible multiboot and configuration banks.
 - UV Studio Firmware Slots support and matching CHIRP module.
