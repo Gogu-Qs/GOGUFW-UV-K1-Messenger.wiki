@@ -6,9 +6,9 @@ GOGUFW is a custom firmware for the Quansheng UV-K1 / UV-K5 V3 based on the F4HW
 
 The project focuses on practical radio-to-radio communication features while preserving the stability and usability of the original F4HWN platform.
 
-Current stable release: **[GOGUFW 2.0.2](https://github.com/Gogu-Qs/GOGUFW-UV-K1-Messenger/releases/tag/v2.0.2)**.
+Current stable release: **[GOGUFW 2.1.1](https://github.com/Gogu-Qs/GOGUFW-UV-K1-Messenger/releases/tag/v2.1.1)**.
 
-Download `f4hwn.gogufw.v2.0.2.bin` and the matching `Gogufw_2.0.2_chirp_module.py` from that release. This firmware is for **UV-K1 / UV-K5 V3**, not UV-K5 V1/V2. GOGUFW Lite is a separate firmware for UV-K5 V1.
+Download `f4hwn.gogufw.v2.1.1.bin` and the matching `Gogufw_2.1.1_chirp_module.py` from that release. This firmware is for **UV-K1 / UV-K5 V3**, not UV-K5 V1/V2. GOGUFW Lite is a separate firmware for UV-K5 V1.
 
 ## Quick shortcuts
 
@@ -18,6 +18,10 @@ Download `f4hwn.gogufw.v2.0.2.bin` and the matching `Gogufw_2.0.2_chirp_module.p
 | HEARD / Range Check | **F + 7**, then **MENU** to send a PING |
 | Spectrum | **F + 5** |
 | CALLTX | **F + 9** |
+| Backlight override | **F + 8**: always on → always off → normal strategy |
+| Action Picker | Press **F**, then hold **SIDE1** or **SIDE2** |
+| RF Log Lite | Select **RF LOG** in the Action Picker or assign it to a side key |
+| Keypad lock | Hold **F** |
 | Survival Mode | Hold **PTT + MENU while powering on** (default SetKey) |
 | Multiboot selector | Hold **MENU while powering on**, without PTT |
 
@@ -35,11 +39,37 @@ Press **F + 5** from **MR** to scan stored channels, or from **VFO** to scan a f
 
 Press **PTT once** to listen to a peak. Press **PTT again** in the peak view to open the stored channel (MR) or transfer the frequency to the active VFO, without transmitting. The radio returns to the main screen.
 
-## Multiboot in 2.0.0
+## Multiboot
 
 GOGUFW supports the official F4HWN 6.0.0 multiboot format and can run as Main or in a compatible slot. Hold **MENU at power-on without PTT** to open the selector. UV Studio can manage firmware slots.
 
 Each slot uses its own settings bank by default. **SetCfg** can select a compatible bank; normal restarts retain that selection, while returning from another firmware restores the slot's own bank. Calibration and the boot logo remain shared. Back up the radio before first using multiboot, and do not interrupt `Init Main`.
+
+---
+
+# Screens
+
+| Messenger | Inbox |
+| --- | --- |
+| ![Messenger home](https://raw.githubusercontent.com/Gogu-Qs/GOGUFW-UV-K1-Messenger/main/docs/screenshots/uv-k5-screenshot17.png) | ![Messenger Inbox](https://raw.githubusercontent.com/Gogu-Qs/GOGUFW-UV-K1-Messenger/main/docs/screenshots/uv-k5-screenshot18.png) |
+
+| Compose | Message details |
+| --- | --- |
+| ![Compose a message](https://raw.githubusercontent.com/Gogu-Qs/GOGUFW-UV-K1-Messenger/main/docs/screenshots/uv-k5-screenshot19.png) | ![Message details](https://raw.githubusercontent.com/Gogu-Qs/GOGUFW-UV-K1-Messenger/main/docs/screenshots/uv-k5-screenshot20.png) |
+
+| HEARD | Range Check result |
+| --- | --- |
+| ![HEARD](https://raw.githubusercontent.com/Gogu-Qs/GOGUFW-UV-K1-Messenger/main/docs/screenshots/heard.png) | ![Range Check result](https://raw.githubusercontent.com/Gogu-Qs/GOGUFW-UV-K1-Messenger/main/docs/screenshots/rangecheck.png) |
+
+![Waiting for Range Check replies](https://raw.githubusercontent.com/Gogu-Qs/GOGUFW-UV-K1-Messenger/main/docs/screenshots/waitpong.png)
+
+| FM signal meter | Named FM memory |
+| --- | --- |
+| ![FM signal meter](https://raw.githubusercontent.com/Gogu-Qs/GOGUFW-UV-K1-Messenger/main/docs/screenshots/radio_vfo.png) | ![Named FM memory](https://raw.githubusercontent.com/Gogu-Qs/GOGUFW-UV-K1-Messenger/main/docs/screenshots/radio_name.png) |
+
+| FM menu | Programmable action |
+| --- | --- |
+| ![FM menu](https://raw.githubusercontent.com/Gogu-Qs/GOGUFW-UV-K1-Messenger/main/docs/screenshots/radio_menu.png) | ![Programmable key action](https://raw.githubusercontent.com/Gogu-Qs/GOGUFW-UV-K1-Messenger/main/docs/screenshots/f1short.png) |
 
 ---
 
@@ -112,6 +142,34 @@ The result screen displays:
 
 ---
 
+# Action Picker
+
+The Action Picker provides temporary access to the programmable side-key actions without repeatedly changing the saved key assignment.
+
+1. Briefly press **F**.
+2. Hold **SIDE1** or **SIDE2**.
+3. Select an action with **UP/DOWN**.
+4. Press **MENU** to run it, or **EXIT/F** to cancel.
+
+Each side key remembers its last picker selection. It is available on the main screen, Messenger Home, HEARD/idle Range Check and the normal FM radio screen. Existing Inbox, Sent, Compose, active Range Check and FM editing controls retain their original keys.
+
+---
+
+# RF Log Lite
+
+RF Log Lite is GOGUFW's compact RAM-only activity history. It stores the latest **20 completed analog RX/TX events** and shows the direction, memory-channel name or VFO frequency, `MM:SS` duration and age.
+
+- Open **RF LOG** from the Action Picker or assign it directly to a side key.
+- Use **UP/DOWN** to move through the list one event at a time.
+- Press **MENU / SELECT** to load the selected memory channel or frequency into the active VFO.
+- Press **EXIT** to leave without changing the VFO.
+- Records are cleared at restart and do not cause external-flash wear.
+- Messenger/FSK traffic is intentionally excluded.
+
+See [[RF Log Lite]] for the complete screen and control description.
+
+---
+
 # CALLTX (Call Tone)
 
 CALLTX provides PMR-style call tones.
@@ -136,6 +194,8 @@ Menu:
 CllTon
 
 Select the desired tone and use Preview before saving.
+
+`CllVol` selects the low or high tone-generator level. CALLTX completes the current melody phrase and does not append the normal Roger/MDC tail.
 
 ---
 
@@ -168,17 +228,36 @@ FM Radio → MENU → CH-NAME
 
 Enter the desired station name using the built-in text editor.
 
+## Live RSSI
+
+The FM menu also contains the global **LIVE RSSI** option for both FM VFO and memory modes:
+
+- **ON** continuously updates the signal bar so the radio or antenna can be positioned for the strongest signal. A `LIVE` label is shown beside the bar.
+- **OFF** reads RSSI once after tuning and then freezes the bar. This avoids continuous BK1080 polling and the periodic clicking that may be audible on quiet broadcasts.
+
+---
+
+# Per-channel Scrambler
+
+The `Scramb` channel menu selects **OFF** or an inversion frequency from **2600 Hz to 3500 Hz**. It is stored independently for each memory channel and can also be edited with the matching CHIRP module. A compact `S` indicator is shown when scrambling is active.
+
+The analog voice scrambler is not encryption and may be restricted by local regulations. Use it only where permitted.
+
 ---
 
 # CHIRP Support
 
-GOGUFW 2.0.2 includes a matching custom CHIRP module: `Gogufw_2.0.2_chirp_module.py`. Load it using **File → Load Module**, then select the GOGUFW model under **Quansheng**.
+GOGUFW 2.1.1 includes a matching custom CHIRP module: `Gogufw_2.1.1_chirp_module.py`. Load it using **File → Load Module**, then select the GOGUFW model under **Quansheng**.
 
 Current support:
 
 - GGFW Memory Layout
 - FM Channel Names
+- 1024 memory channels and 14 VFO records
 - Per-channel **No FSK TX** and **No Roger** columns
+- Per-channel Scrambler selection
+- GOGUFW side-key actions, including Messenger, HEARD, CALLTX and RF LOG
+- Messenger, Range Check and Call Tone settings
 - Bulk channel-policy editing through **Properties/Edit → Extra**
 - Safe Read/Write Operations
 
@@ -186,7 +265,7 @@ Use the module supplied with your firmware release, including for custom side-ke
 
 See [[CHIRP Channel Controls]] for detailed setup instructions, bulk editing, the exact effect of both channel policies and the meaning of their main-screen symbols.
 
-## Memory-channel symbols in 2.0.2
+## Memory-channel symbols
 
 | Symbol | Meaning |
 | --- | --- |
@@ -220,7 +299,7 @@ Reserved for CALLTX.
 The preferred local build uses CMake, Ninja and the ARM GNU toolchain:
 
 ```bash
-cmake --preset Fusion
+cmake --preset Fusion --fresh
 cmake --build --preset Fusion
 ```
 
@@ -236,11 +315,7 @@ Other build methods:
 
 The repository includes VS Code build tasks.
 
-Requirements:
-
-- Docker
-- VS Code
-- C/C++ Extension
+Requirements depend on the selected workflow. The native macOS/Linux build requires CMake, Ninja and the ARM GNU Embedded toolchain. The Docker workflow requires Docker; the repository also includes VS Code tasks.
 
 ### GitHub Actions
 
@@ -268,47 +343,10 @@ GOGUFW is based on:
 - Quansheng UV-K1 platform
 - Community testing and feedback
 
-Special thanks to all users who tested Messenger, Range Check, CALLTX, FM Naming and other GGFW features throughout development.
+Special thanks to all users who tested Messenger, Range Check, CALLTX, RF Log Lite, FM Naming and other GGFW features throughout development.
 
 ---
 
-# Changelog Summary
+# Release history
 
-## v2.0.2 — current stable release
-
-- Adds per-memory-channel `No FSK TX` and `No Roger` controls, with normal CHIRP columns and bulk editing under **Properties/Edit → Extra**.
-- Adds radio-wave and musical-note main-screen symbols showing when FSK TX and Roger/MDC are available on each memory channel.
-- Blocks wake, message, retry, PING, ACK and PONG transmission on `No FSK TX` channels while preserving voice TX and FSK reception.
-- Prevents CALLTX from appending a Roger/MDC tail and completes every call melody without clipping its final note.
-- Makes FM station-name digit entry react as soon as the long-press threshold is reached.
-- Improves Memory Spectrum spacing between the manual threshold readout and long channel names.
-
-## v2.0.0
-
-- Official F4HWN 6.0.0-compatible multiboot and configuration banks.
-- UV Studio Firmware Slots support and matching CHIRP module.
-- Messenger wake/receive timing and Dual Watch hold improvements.
-- Full 12-second PONG collection with results displayed immediately.
-- Callsign and channel-name editor fixes.
-- Retains Memory Spectrum and safe second-PTT channel/frequency selection from 1.3.0.
-- Removes Beam, QR display, MEM display, Scan RSSI and Scan Progress to make space for multiboot.
-
-Survival Mode is an existing GOGUFW feature documented here; it was not newly introduced in 2.0.0.
-
-## v0.5.18
-
-- Messenger improvements
-- ACK/Retry enhancements
-- Range Check stability updates
-- Updated Pong timing logic
-- FM Naming support
-- CALLTX improvements
-- CHIRP support updates
-- F+8 three-state backlight system
-- SysInfo cleanup
-
-## v0.3.12
-
-Previous public release.
-
-See the [release history](https://github.com/Gogu-Qs/GOGUFW-UV-K1-Messenger/releases) for complete release notes.
+The wiki describes the current firmware rather than repeating per-version changelogs. See the [GitHub releases](https://github.com/Gogu-Qs/GOGUFW-UV-K1-Messenger/releases) for complete historical release notes.

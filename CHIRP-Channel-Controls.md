@@ -1,15 +1,15 @@
 # CHIRP Channel Controls
 
-GOGUFW 2.0.2 adds two independent policies to each stored radio channel: **No FSK TX** and **No Roger**. They can be configured with the matching `Gogufw_2.0.2_chirp_module.py` module and are not applied to VFO-mode frequencies.
+GOGUFW provides two independent policies for each stored radio channel: **No FSK TX** and **No Roger**. They can be configured with the matching `Gogufw_2.1.1_chirp_module.py` module and are not applied to VFO-mode frequencies.
 
 Always use the CHIRP module supplied with the same firmware release. An older module does not understand these packed channel flags and may not preserve them when uploading a channel image.
 
 ## Load the GOGUFW module
 
-1. Download `Gogufw_2.0.2_chirp_module.py` from the GOGUFW 2.0.2 release.
+1. Download `Gogufw_2.1.1_chirp_module.py` from the GOGUFW 2.1.1 release.
 2. Start CHIRP and choose **File → Load Module**.
 3. Select the downloaded module.
-4. Use **Radio → Download From Radio** and select **Quansheng → UV-K1 / UV-K5 V3 GOGUFW Messenger**, variant **2.0.2**.
+4. Use **Radio → Download From Radio** and select **Quansheng → UV-K1 / UV-K5 V3 GOGUFW Messenger**, variant **2.1.1**.
 5. Keep a backup copy of the downloaded image before editing or uploading.
 
 ## Edit one channel
@@ -50,7 +50,7 @@ This is an additional safety layer. F Lock, TXLock, supported modulation, batter
 
 Enable **No Roger** when a stored channel should never append the globally selected Roger beep or MDC burst after normal voice PTT. This is useful on repeaters or operating groups where such a tail is discouraged.
 
-The option does not disable DTMF end-of-transmission signaling, CTCSS/DCS tail processing or voice transmission itself. CALLTX never appends Roger/MDC in 2.0.2, regardless of this flag, because CALLTX is already an alert melody.
+The option does not disable DTMF end-of-transmission signaling, CTCSS/DCS tail processing or voice transmission itself. CALLTX never appends Roger/MDC, regardless of this flag, because CALLTX is already an alert melody.
 
 ## Main-screen symbols
 
@@ -67,4 +67,4 @@ The two displayed memory rows are evaluated separately. The symbols are hidden i
 
 ## Compatibility note
 
-The flags share previously unused high bits of the stored channel-step byte. GOGUFW 2.0.2 and its matching CHIRP module preserve the six-bit step value and treat erased/default channel records safely. Do not upload a 2.0.2 image using an older custom GOGUFW CHIRP module.
+The flags share previously unused high bits of the stored channel-step byte. GOGUFW 2.1.1 and its matching CHIRP module preserve the six-bit step value and treat erased/default channel records safely. Do not upload a 2.1.1 image using an older custom GOGUFW CHIRP module.
