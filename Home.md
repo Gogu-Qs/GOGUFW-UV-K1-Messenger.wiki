@@ -40,15 +40,13 @@ Press **F + 5** from **MR** to scan stored channels, or from **VFO** to scan a f
 
 Press **PTT once** to listen to a peak. Press **PTT again** in the peak view to open the stored channel (MR) or transfer the frequency to the active VFO, without transmitting. The radio returns to the main screen.
 
-![Memory Spectrum](https://raw.githubusercontent.com/Gogu-Qs/GOGUFW-UV-K1-Messenger/main/docs/screenshots/spectrum.png)
+![Stored-channel spectrum activity](https://raw.githubusercontent.com/Gogu-Qs/GOGUFW-UV-K1-Messenger/main/docs/screenshots/memory_spectrum.png)
 
 ## Multiboot
 
 GOGUFW supports the official F4HWN 6.0.0 multiboot format and can run as Main or in a compatible slot. Hold **MENU at power-on without PTT** to open the selector. UV Studio can manage firmware slots.
 
 Each slot uses its own settings bank by default. **SetCfg** can select a compatible bank; normal restarts retain that selection, while returning from another firmware restores the slot's own bank. Calibration and the boot logo remain shared. Back up the radio before first using multiboot, and do not interrupt `Init Main`.
-
-![Multiboot SetCfg screen](https://raw.githubusercontent.com/Gogu-Qs/GOGUFW-UV-K1-Messenger/main/docs/screenshots/multiboot-setcfg.png)
 
 ---
 
@@ -92,15 +90,21 @@ F + MENU
 
 to enter Messenger.
 
-| Messenger home | Sent messages |
+| Messenger hub | Messaging preferences |
 | --- | --- |
-| ![Messenger home](https://raw.githubusercontent.com/Gogu-Qs/GOGUFW-UV-K1-Messenger/main/docs/screenshots/messenger-home.png) | ![Messenger Sent list](https://raw.githubusercontent.com/Gogu-Qs/GOGUFW-UV-K1-Messenger/main/docs/screenshots/messenger-sent.png) |
+| ![Messenger feature menu](https://raw.githubusercontent.com/Gogu-Qs/GOGUFW-UV-K1-Messenger/main/docs/screenshots/messenger_mainpage.png) | ![Messenger configuration screen](https://raw.githubusercontent.com/Gogu-Qs/GOGUFW-UV-K1-Messenger/main/docs/screenshots/messenger_settings.png) |
 
-| Empty Compose screen | Composing a message |
+| New message editor | Message ready to send |
 | --- | --- |
-| ![Empty Messenger Compose screen](https://raw.githubusercontent.com/Gogu-Qs/GOGUFW-UV-K1-Messenger/main/docs/screenshots/messenger-compose-empty.png) | ![Messenger text composition](https://raw.githubusercontent.com/Gogu-Qs/GOGUFW-UV-K1-Messenger/main/docs/screenshots/messenger-compose.png) |
+| ![Blank message composition screen](https://raw.githubusercontent.com/Gogu-Qs/GOGUFW-UV-K1-Messenger/main/docs/screenshots/messenger_compose.png) | ![Composed Messenger text](https://raw.githubusercontent.com/Gogu-Qs/GOGUFW-UV-K1-Messenger/main/docs/screenshots/messenger_compose2.png) |
 
-![Messenger Drafts selection](https://raw.githubusercontent.com/Gogu-Qs/GOGUFW-UV-K1-Messenger/main/docs/screenshots/messenger-drafts.png)
+| Quick-message drafts | Received message view |
+| --- | --- |
+| ![Saved quick-message list](https://raw.githubusercontent.com/Gogu-Qs/GOGUFW-UV-K1-Messenger/main/docs/screenshots/messenger_drafts.png) | ![Opened Inbox message](https://raw.githubusercontent.com/Gogu-Qs/GOGUFW-UV-K1-Messenger/main/docs/screenshots/inbox_read.png) |
+
+| Delivery overview | Sent message details |
+| --- | --- |
+| ![Outgoing message list](https://raw.githubusercontent.com/Gogu-Qs/GOGUFW-UV-K1-Messenger/main/docs/screenshots/sent_messages.png) | ![Opened Sent message](https://raw.githubusercontent.com/Gogu-Qs/GOGUFW-UV-K1-Messenger/main/docs/screenshots/sent.png) |
 
 ---
 
@@ -135,15 +139,11 @@ The result screen displays:
 - Voltage
 - Signal Bars
 
-| Empty HEARD list | Recently heard packet |
+| No recent activity | Recently heard stations |
 | --- | --- |
-| ![Empty HEARD screen](https://raw.githubusercontent.com/Gogu-Qs/GOGUFW-UV-K1-Messenger/main/docs/screenshots/heard-empty.png) | ![HEARD packet details](https://raw.githubusercontent.com/Gogu-Qs/GOGUFW-UV-K1-Messenger/main/docs/screenshots/heard-entry.png) |
+| ![HEARD with no stored packets](https://raw.githubusercontent.com/Gogu-Qs/GOGUFW-UV-K1-Messenger/main/docs/screenshots/heard_empty.png) | ![HEARD activity list](https://raw.githubusercontent.com/Gogu-Qs/GOGUFW-UV-K1-Messenger/main/docs/screenshots/heard.png) |
 
-![HEARD packet list](https://raw.githubusercontent.com/Gogu-Qs/GOGUFW-UV-K1-Messenger/main/docs/screenshots/heard-list.png)
-
-| Waiting for PONG replies | Range Check result |
-| --- | --- |
-| ![Range Check waiting screen](https://raw.githubusercontent.com/Gogu-Qs/GOGUFW-UV-K1-Messenger/main/docs/screenshots/range-check-wait.png) | ![Range Check result](https://raw.githubusercontent.com/Gogu-Qs/GOGUFW-UV-K1-Messenger/main/docs/screenshots/range-check-result.png) |
+![Range Check response details](https://raw.githubusercontent.com/Gogu-Qs/GOGUFW-UV-K1-Messenger/main/docs/screenshots/rangecheck_result.png)
 
 ---
 
@@ -157,8 +157,6 @@ The Action Picker provides temporary access to the programmable side-key actions
 4. Press **MENU** to run it, or **EXIT/F** to cancel.
 
 Each side key remembers its last picker selection. It is available on the main screen, Messenger Home, HEARD/idle Range Check and the normal FM radio screen. Existing Inbox, Sent, Compose, active Range Check and FM editing controls retain their original keys.
-
-![Action Picker](https://raw.githubusercontent.com/Gogu-Qs/GOGUFW-UV-K1-Messenger/main/docs/screenshots/action-picker.png)
 
 ---
 
@@ -175,7 +173,7 @@ RF Log Lite is GOGUFW's compact RAM-only activity history. It stores the latest 
 
 See [[RF Log Lite]] for the complete screen and control description.
 
-![RF Log Lite activity history](https://raw.githubusercontent.com/Gogu-Qs/GOGUFW-UV-K1-Messenger/main/docs/screenshots/rf-log-lite.png)
+![Recent radio activity](https://raw.githubusercontent.com/Gogu-Qs/GOGUFW-UV-K1-Messenger/main/docs/screenshots/rf_log.png)
 
 ---
 
@@ -205,6 +203,8 @@ CllTon
 Select the desired tone and use Preview before saving.
 
 `CllVol` selects the low or high tone-generator level. CALLTX completes the current melody phrase and does not append the normal Roger/MDC tail.
+
+![Call melody selection](https://raw.githubusercontent.com/Gogu-Qs/GOGUFW-UV-K1-Messenger/main/docs/screenshots/call_tone.png)
 
 ---
 
@@ -246,9 +246,9 @@ The FM menu also contains the global **LIVE RSSI** option for both FM VFO and me
 
 **LIVE RSSI** is the first FM menu item in both VFO and memory modes. Occupied save targets show both their channel number and station name, with long names shortened using `..`.
 
-| Named FM memory | FM VFO and tuning scale |
+| Saved broadcast station | Manual FM tuning |
 | --- | --- |
-| ![Named FM station memory](https://raw.githubusercontent.com/Gogu-Qs/GOGUFW-UV-K1-Messenger/main/docs/screenshots/fm-memory.png) | ![FM VFO tuning screen](https://raw.githubusercontent.com/Gogu-Qs/GOGUFW-UV-K1-Messenger/main/docs/screenshots/fm-vfo.png) |
+| ![FM station memory with custom name](https://raw.githubusercontent.com/Gogu-Qs/GOGUFW-UV-K1-Messenger/main/docs/screenshots/fm_radio_name.png) | ![FM frequency tuning scale](https://raw.githubusercontent.com/Gogu-Qs/GOGUFW-UV-K1-Messenger/main/docs/screenshots/fm_radio_vfo.png) |
 
 ---
 
@@ -260,9 +260,9 @@ After a result is found, press **MENU**, select a destination memory with **UP/D
 
 Saved search results preserve the power setting active before scanning, use **NARROW** bandwidth and store airband frequencies as **AM**.
 
-| Search Frequency scanning | Search Tone result |
+| Frequency discovery | Tone identification |
 | --- | --- |
-| ![Search Frequency scanning](https://raw.githubusercontent.com/Gogu-Qs/GOGUFW-UV-K1-Messenger/main/docs/screenshots/search-frequency.png) | ![Completed Search Tone result](https://raw.githubusercontent.com/Gogu-Qs/GOGUFW-UV-K1-Messenger/main/docs/screenshots/search-tone-result.png) |
+| ![Active frequency search](https://raw.githubusercontent.com/Gogu-Qs/GOGUFW-UV-K1-Messenger/main/docs/screenshots/search_freq.png) | ![Detected signalling tone](https://raw.githubusercontent.com/Gogu-Qs/GOGUFW-UV-K1-Messenger/main/docs/screenshots/search_tone.png) |
 
 ---
 
@@ -303,7 +303,7 @@ See [[CHIRP Channel Controls]] for detailed setup instructions, bulk editing, th
 
 The upper and lower memory-channel rows show their own state independently. These symbols are not shown in VFO mode because `No FSK TX` and `No Roger` are stored-channel properties.
 
-![Main radio screen with per-channel policy indicators](https://raw.githubusercontent.com/Gogu-Qs/GOGUFW-UV-K1-Messenger/main/docs/screenshots/main-radio-screen.png)
+![FSK and Roger status symbols on the radio screen](https://raw.githubusercontent.com/Gogu-Qs/GOGUFW-UV-K1-Messenger/main/docs/screenshots/radio_main_fsk_roger_signs.png)
 
 ---
 
