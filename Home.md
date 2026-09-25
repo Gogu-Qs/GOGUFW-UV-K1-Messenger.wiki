@@ -6,9 +6,9 @@ GOGUFW is a custom firmware for the Quansheng UV-K1 / UV-K5 V3 based on the F4HW
 
 The project focuses on practical radio-to-radio communication features while preserving the stability and usability of the original F4HWN platform.
 
-Current stable release: **[GOGUFW 2.1.1](https://github.com/Gogu-Qs/GOGUFW-UV-K1-Messenger/releases/tag/v2.1.1)**.
+Current stable release: **[GOGUFW 2.3.0](https://github.com/Gogu-Qs/GOGUFW-UV-K1-Messenger/releases/tag/v2.3.0)**.
 
-Download `f4hwn.gogufw.v2.1.1.bin` and the matching `Gogufw_2.1.1_chirp_module.py` from that release. This firmware is for **UV-K1 / UV-K5 V3**, not UV-K5 V1/V2. GOGUFW Lite is a separate firmware for UV-K5 V1.
+Download `f4hwn.gogufw.v2.3.0.bin` and the matching `Gogufw_2.3.0_chirp_module.py` from that release. This firmware is for **UV-K1 / UV-K5 V3**, not UV-K5 V1/V2. GOGUFW Lite is a separate firmware for UV-K5 V1.
 
 ## Quick shortcuts
 
@@ -16,6 +16,7 @@ Download `f4hwn.gogufw.v2.1.1.bin` and the matching `Gogufw_2.1.1_chirp_module.p
 | --- | --- |
 | Messenger | **F + MENU** |
 | HEARD / Range Check | **F + 7**, then **MENU** to send a PING |
+| Search Frequency / Tone | **F + 4** / **F + STAR** |
 | Spectrum | **F + 5** |
 | CALLTX | **F + 9** |
 | Backlight override | **F + 8**: always on → always off → normal strategy |
@@ -101,6 +102,10 @@ It allows text messaging between supported GOGUFW radios using the built-in FSK 
 | + | ACK received |
 | x | Delivery failed |
 
+Inbox and Sent show four entries at a time. Inbox rows contain the unread `*`, sender callsign, message preview and age. Sent rows contain delivery state, preview and age. Empty lists display `NO MESSAGE`. Read screens keep sender/recipient and age directly below the common header.
+
+If an FSK transmission is blocked, the popup reports the actual cause: `NO FSK SELECTED`, `TX FREQ BLOCKED`, `FM MODE REQUIRED`, `CONFIG IN PROGRESS` or `BATTERY BLOCK`.
+
 ### Access
 
 Press:
@@ -130,6 +135,8 @@ Press:
 F + 7
 
 This opens HEARD. Press **MENU** there to start a Range Check PING. Results appear as they arrive throughout the complete 12-second collection window.
+
+Use **UP/DOWN** to move through results one entry at a time. The first **EXIT** from Range Check always returns to HEARD, even after browsing results; the next **EXIT** returns to the radio.
 
 ### Result Screen
 
@@ -235,6 +242,18 @@ The FM menu also contains the global **LIVE RSSI** option for both FM VFO and me
 - **ON** continuously updates the signal bar so the radio or antenna can be positioned for the strongest signal. A `LIVE` label is shown beside the bar.
 - **OFF** reads RSSI once after tuning and then freezes the bar. This avoids continuous BK1080 polling and the periodic clicking that may be audible on quiet broadcasts.
 
+**LIVE RSSI** is the first FM menu item in both VFO and memory modes. Occupied save targets show both their channel number and station name, with long names shortened using `..`.
+
+---
+
+# Search Frequency and Search Tone
+
+Open **Search Frequency** with **F + 4** and **Search Tone** with **F + STAR**. The result screen shows scan state, frequency and tone in fixed rows.
+
+After a result is found, press **MENU**, select a destination memory with **UP/DOWN** or the number keys, then confirm `SAVE?` with **MENU**. Empty targets are shown as `CH-xxxx`; occupied targets show their channel number and name. Saving returns directly to the selected MR channel without opening the main menu.
+
+Saved search results preserve the power setting active before scanning, use **NARROW** bandwidth and store airband frequencies as **AM**.
+
 ---
 
 # Per-channel Scrambler
@@ -247,7 +266,7 @@ The analog voice scrambler is not encryption and may be restricted by local regu
 
 # CHIRP Support
 
-GOGUFW 2.1.1 includes a matching custom CHIRP module: `Gogufw_2.1.1_chirp_module.py`. Load it using **File → Load Module**, then select the GOGUFW model under **Quansheng**.
+GOGUFW 2.3.0 includes a matching custom CHIRP module: `Gogufw_2.3.0_chirp_module.py`. Load it using **File → Load Module**, then select the GOGUFW model under **Quansheng**.
 
 Current support:
 

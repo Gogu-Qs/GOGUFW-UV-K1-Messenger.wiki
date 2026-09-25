@@ -1,15 +1,15 @@
 # CHIRP Channel Controls
 
-GOGUFW provides two independent policies for each stored radio channel: **No FSK TX** and **No Roger**. They can be configured with the matching `Gogufw_2.1.1_chirp_module.py` module and are not applied to VFO-mode frequencies.
+GOGUFW provides two independent policies for each stored radio channel: **No FSK TX** and **No Roger**. They can be configured with the matching `Gogufw_2.3.0_chirp_module.py` module and are not applied to VFO-mode frequencies.
 
 Always use the CHIRP module supplied with the same firmware release. An older module does not understand these packed channel flags and may not preserve them when uploading a channel image.
 
 ## Load the GOGUFW module
 
-1. Download `Gogufw_2.1.1_chirp_module.py` from the GOGUFW 2.1.1 release.
+1. Download `Gogufw_2.3.0_chirp_module.py` from the GOGUFW 2.3.0 release.
 2. Start CHIRP and choose **File → Load Module**.
 3. Select the downloaded module.
-4. Use **Radio → Download From Radio** and select **Quansheng → UV-K1 / UV-K5 V3 GOGUFW Messenger**, variant **2.1.1**.
+4. Use **Radio → Download From Radio** and select **Quansheng → UV-K1 / UV-K5 V3 GOGUFW Messenger**, variant **2.3.0**.
 5. Keep a backup copy of the downloaded image before editing or uploading.
 
 ## Edit one channel
@@ -42,7 +42,7 @@ It does **not** disable:
 - ordinary analog reception;
 - Messenger/Range Check FSK reception.
 
-A manually attempted message, resend or PING displays **TX BLOCKED / SEND CANCELLED** for two seconds and produces four short safety beeps. An automatic ACK or PONG is cancelled silently.
+A manually attempted message, resend or PING displays **TX BLOCKED / NO FSK SELECTED** for two seconds and produces four short safety beeps. Other transmission restrictions report their own cause, such as `TX FREQ BLOCKED`, `FM MODE REQUIRED`, `CONFIG IN PROGRESS` or `BATTERY BLOCK`. An automatic ACK or PONG is cancelled silently.
 
 This is an additional safety layer. F Lock, TXLock, supported modulation, battery state and serial-programming safeguards are still checked independently.
 
@@ -67,4 +67,4 @@ The two displayed memory rows are evaluated separately. The symbols are hidden i
 
 ## Compatibility note
 
-The flags share previously unused high bits of the stored channel-step byte. GOGUFW 2.1.1 and its matching CHIRP module preserve the six-bit step value and treat erased/default channel records safely. Do not upload a 2.1.1 image using an older custom GOGUFW CHIRP module.
+The flags share previously unused high bits of the stored channel-step byte. GOGUFW 2.3.0 and its matching CHIRP module preserve the six-bit step value and treat erased/default channel records safely. Do not upload a 2.3.0 image using an older custom GOGUFW CHIRP module.

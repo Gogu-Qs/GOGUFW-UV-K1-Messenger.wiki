@@ -29,3 +29,5 @@ Use either method:
 | **EXIT** | Return without changing the active VFO. |
 
 The top-right counter shows the selected entry and total number of stored events, for example `1/5` or `8/20`.
+
+The screen follows the common GOGUFW layout: title and counter on the header row, four vertically centred entries between the dotted separators, and `SELECT` / `EXIT` controls in the footer.
