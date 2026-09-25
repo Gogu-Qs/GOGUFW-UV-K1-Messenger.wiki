@@ -2,7 +2,7 @@
 
 ## Overview
 
-GOGUFW is a custom firmware for the Quansheng UV-K1 / UV-K5 V3 based on the F4HWN Fusion firmware.
+GOGUFW is a custom firmware for the Quansheng UV-K1 / UV-K5 V3 based on **F4HWN 6.0.0 (Multiboot)**.
 
 The project focuses on practical radio-to-radio communication features while preserving the stability and usability of the original F4HWN platform.
 
