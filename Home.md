@@ -303,9 +303,7 @@ See [[CHIRP Channel Controls]] for detailed setup instructions, bulk editing, th
 
 The upper and lower memory-channel rows show their own state independently. These symbols are not shown in VFO mode because `No FSK TX` and `No Roger` are stored-channel properties.
 
-| Main radio screen | Per-VFO policy indicators |
-| --- | --- |
-| ![Main radio screen](https://raw.githubusercontent.com/Gogu-Qs/GOGUFW-UV-K1-Messenger/main/docs/screenshots/main-radio-screen.png) | ![Main-screen FSK and Roger indicators](https://raw.githubusercontent.com/Gogu-Qs/GOGUFW-UV-K1-Messenger/main/docs/screenshots/main-indicators.png) |
+![Main radio screen with per-channel policy indicators](https://raw.githubusercontent.com/Gogu-Qs/GOGUFW-UV-K1-Messenger/main/docs/screenshots/main-radio-screen.png)
 
 ---
 
