@@ -175,6 +175,8 @@ RF Log Lite is GOGUFW's compact RAM-only activity history. It stores the latest 
 
 See [[RF Log Lite]] for the complete screen and control description.
 
+![RF Log Lite activity history](https://raw.githubusercontent.com/Gogu-Qs/GOGUFW-UV-K1-Messenger/main/docs/screenshots/rf-log-lite.png)
+
 ---
 
 # CALLTX (Call Tone)

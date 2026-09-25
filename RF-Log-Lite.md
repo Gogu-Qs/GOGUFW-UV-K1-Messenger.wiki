@@ -2,6 +2,8 @@
 
 RF Log Lite is GOGUFW's purpose-built, low-memory history for completed analog radio activity. It is not the larger F4HWN RF Log implementation.
 
+![RF Log Lite activity history](https://raw.githubusercontent.com/Gogu-Qs/GOGUFW-UV-K1-Messenger/main/docs/screenshots/rf-log-lite.png)
+
 ## What it records
 
 The latest **20 completed RX/TX events** are kept in RAM. Each row contains:
