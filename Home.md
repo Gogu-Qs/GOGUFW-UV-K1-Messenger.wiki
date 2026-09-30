@@ -6,9 +6,19 @@ GOGUFW is a custom firmware for the Quansheng UV-K1 / UV-K5 V3 based on **F4HWN 
 
 The project focuses on practical radio-to-radio communication features while preserving the stability and usability of the original F4HWN platform.
 
-Current stable release: **[GOGUFW 2.3.0](https://github.com/Gogu-Qs/GOGUFW-UV-K1-Messenger/releases/tag/v2.3.0)**.
+Current stable release: **[GOGUFW 2.3.3](https://github.com/Gogu-Qs/GOGUFW-UV-K1-Messenger/releases/tag/v2.3.3)**.
 
-Download `f4hwn.gogufw.v2.3.0.bin` and the matching `Gogufw_2.3.0_chirp_module.py` from that release. This firmware is for **UV-K1 / UV-K5 V3**, not UV-K5 V1/V2. GOGUFW Lite is a separate firmware for UV-K5 V1.
+Download `f4hwn.gogufw.v2.3.3.bin` and the matching `Gogufw_2.3.3_chirp_module.py` from that release. This firmware is for **UV-K1 / UV-K5 V3**, not UV-K5 V1/V2. GOGUFW Lite is a separate firmware for UV-K5 V1.
+
+## GOGUFW 2.3.3 highlights
+
+- CHIRP-created FM memories are initialized correctly after Reset All or on a fresh installation.
+- FM VFO scanning displays the found station's RSSI, with continuous updates when **LIVE RSSI** is enabled.
+- Key-lock handling prevents the MENU long-press action and shows the unlock notice immediately.
+- Messenger key/audio behavior and custom-screen alignment have been refined.
+- BK4829 Scrambler switching uses the corrected register sequence.
+
+See [[Release 2.3.3]] for the complete changelog.
 
 ## Quick shortcuts
 
@@ -242,7 +252,7 @@ Enter the desired station name using the built-in text editor.
 The FM menu also contains the global **LIVE RSSI** option for both FM VFO and memory modes:
 
 - **ON** continuously updates the signal bar so the radio or antenna can be positioned for the strongest signal. A `LIVE` label is shown beside the bar.
-- **OFF** reads RSSI once after tuning and then freezes the bar. This avoids continuous BK1080 polling and the periodic clicking that may be audible on quiet broadcasts.
+- **OFF** reads RSSI once after tuning and then freezes the bar. During VFO scanning, five dashes are displayed while the tuner is stepping and the found station is sampled once. This avoids continuous BK1080 polling and the periodic clicking that may be audible on quiet broadcasts.
 
 **LIVE RSSI** is the first FM menu item in both VFO and memory modes. Occupied save targets show both their channel number and station name, with long names shortened using `..`.
 
@@ -276,7 +286,7 @@ The analog voice scrambler is not encryption and may be restricted by local regu
 
 # CHIRP Support
 
-GOGUFW 2.3.0 includes a matching custom CHIRP module: `Gogufw_2.3.0_chirp_module.py`. Load it using **File → Load Module**, then select the GOGUFW model under **Quansheng**.
+GOGUFW 2.3.3 includes a matching custom CHIRP module: `Gogufw_2.3.3_chirp_module.py`. Load it using **File → Load Module**, then select the GOGUFW model under **Quansheng**.
 
 Current support:
 
