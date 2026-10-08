@@ -6,19 +6,19 @@ GOGUFW is a custom firmware for the Quansheng UV-K1 / UV-K5 V3 based on **F4HWN 
 
 The project focuses on practical radio-to-radio communication features while preserving the stability and usability of the original F4HWN platform.
 
-Current stable release: **[GOGUFW 2.3.3](https://github.com/Gogu-Qs/GOGUFW-UV-K1-Messenger/releases/tag/v2.3.3)**.
+Current stable release: **[GOGUFW 3.0.0](https://github.com/Gogu-Qs/GOGUFW-UV-K1-Messenger/releases/tag/v3.0.0)**.
 
-Download `f4hwn.gogufw.v2.3.3.bin` and the matching `Gogufw_2.3.3_chirp_module.py` from that release. This firmware is for **UV-K1 / UV-K5 V3**, not UV-K5 V1/V2. GOGUFW Lite is a separate firmware for UV-K5 V1.
+Download `f4hwn.gogufw.v3.0.0.bin`, the required Search app, and the matching `Gogufw_3.0.0_chirp_module.py` from that release. This firmware is for **UV-K1 / UV-K5 V3**, not UV-K5 V1/V2. GOGUFW Lite is a separate firmware for UV-K5 V1.
 
-## GOGUFW 2.3.3 highlights
+## GOGUFW 3.0.0 highlights
 
-- CHIRP-created FM memories are initialized correctly after Reset All or on a fresh installation.
-- FM VFO scanning displays the found station's RSSI, with continuous updates when **LIVE RSSI** is enabled.
-- Key-lock handling prevents the MENU long-press action and shows the unlock notice immediately.
-- Messenger key/audio behavior and custom-screen alignment have been refined.
-- BK4829 Scrambler switching uses the corrected register sequence.
+- Adds a 16-slot **GOGUFW Apps** overlay system adapted from F4HWN 6.1.0.
+- Moves Search Frequency and Search Tone into one required overlay app because internal firmware Flash is full.
+- Preserves the original **F + 4** and **F + STAR** shortcuts, search interface and channel-save flow.
+- Keeps FM Radio and Screenshot support built into the firmware; DTMF Live has been removed to recover space.
+- Includes an optional experimental APRS Edit app for changing the message/comment used by Armel's APRS TX app on GOGUFW.
 
-See [[Release 2.3.3]] for the complete changelog.
+See [[Release 3.0.0]] and [[Overlay Apps]] for downloads and installation instructions.
 
 ## Quick shortcuts
 
@@ -266,6 +266,8 @@ The FM menu also contains the global **LIVE RSSI** option for both FM VFO and me
 
 Open **Search Frequency** with **F + 4** and **Search Tone** with **F + STAR**. The result screen shows scan state, frequency and tone in fixed rows.
 
+> **Required in GOGUFW 3.0.0:** install `Search-v1.1-gogu.app` in an app slot. Search Frequency and Search Tone were moved to external Flash because the internal firmware Flash was full. Download `Search-v1.1-gogu.zip`, extract the `.app` file, and install it with [Armel's UV Studio v1.6.0](https://armel.github.io/uvstudio/). The shortcuts do not provide the search features when the app is missing.
+
 After a result is found, press **MENU**, select a destination memory with **UP/DOWN** or the number keys, then confirm `SAVE?` with **MENU**. Empty targets are shown as `CH-xxxx`; occupied targets show their channel number and name. Saving returns directly to the selected MR channel without opening the main menu.
 
 Saved search results preserve the power setting active before scanning, use **NARROW** bandwidth and store airband frequencies as **AM**.
@@ -284,9 +286,15 @@ The analog voice scrambler is not encryption and may be restricted by local regu
 
 ---
 
+# Overlay Apps
+
+GOGUFW 3.0.0 supports 16 external-Flash app slots. Use the **Apps** page in [Armel's UV Studio v1.6.0](https://armel.github.io/uvstudio/) while the radio is running normally. See [[Overlay Apps]] for the complete installation guide, the required Search package and the experimental APRS Edit compatibility notice.
+
+---
+
 # CHIRP Support
 
-GOGUFW 2.3.3 includes a matching custom CHIRP module: `Gogufw_2.3.3_chirp_module.py`. Load it using **File → Load Module**, then select the GOGUFW model under **Quansheng**.
+GOGUFW 3.0.0 includes a matching custom CHIRP module: `Gogufw_3.0.0_chirp_module.py`. Load it using **File → Load Module**, then select the GOGUFW model under **Quansheng**.
 
 Current support:
 
